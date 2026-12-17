@@ -294,49 +294,6 @@ function handleFloatingCta() {
 }
 
 // =============================================================================
-// Form Handling
-// =============================================================================
-
-const bookingForm = document.getElementById('bookingForm');
-
-function handleFormSubmit(e) {
-    e.preventDefault();
-
-    const formData = new FormData(bookingForm);
-    const data = Object.fromEntries(formData);
-
-    console.log('Form submitted:', data);
-
-    // Show loading state
-    const submitButton = bookingForm.querySelector('button[type="submit"]');
-    const originalText = submitButton.textContent;
-    submitButton.textContent = 'Sending...';
-    submitButton.disabled = true;
-
-    // Simulate form submission (replace with actual API call)
-    setTimeout(() => {
-        // Success state
-        submitButton.textContent = '✓ Message Sent!';
-        submitButton.style.backgroundColor = '#34D399';
-
-        // Reset form
-        setTimeout(() => {
-            bookingForm.reset();
-            submitButton.textContent = originalText;
-            submitButton.disabled = false;
-            submitButton.style.backgroundColor = '';
-
-            // Show thank you message or redirect
-            alert('Thank you for your interest! We\'ll be in touch soon.');
-        }, 2000);
-    }, 1500);
-}
-
-if (bookingForm) {
-    bookingForm.addEventListener('submit', handleFormSubmit);
-}
-
-// =============================================================================
 // Parallax Effect for Hero Background
 // =============================================================================
 
